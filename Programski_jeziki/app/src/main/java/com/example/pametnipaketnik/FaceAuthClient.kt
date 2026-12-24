@@ -18,6 +18,7 @@ class FaceAuthClient(
 ) {
     private val client = OkHttpClient()
     private val jpegType = "image/jpeg".toMediaType()
+    private val flocicType = "application/octet-stream".toMediaType()
 
     fun register(
         username: String,
@@ -64,6 +65,50 @@ class FaceAuthClient(
             .addFormDataPart("username", username)
             .addFormDataPart("challenge", challenge)
             .addFormDataPart("file", "face_login.jpg", photo.asRequestBody(jpegType))
+            .build()
+
+        execute("/face/login", body, "authenticated", onResult)
+    }
+
+        fun registerFlocic(
+        username: String,
+        password: String,
+        flocicPhotos: List<ByteArray>,
+        onResult: (Result<String>) -> Unit,
+    ) {
+        val body = MultipartBody.Builder()
+            .setType(MultipartBody.FORM)
+            .addFormDataPart("username", username)
+            .addFormDataPart("password", password)
+            .apply {
+                flocicPhotos.forEachIndexed { index, bytes ->
+                    addFormDataPart(
+                        "files",
+                        "face_$index.flocic",
+                        bytes.toRequestBody(flocicType),
+                    )
+                }
+            }
+            .build()
+
+        execute("/face/register", body, "registered", onResult)
+    }
+
+    fun loginFlocic(
+        username: String,
+        challenge: String,
+        flocicBytes: ByteArray,
+        onResult: (Result<String>) -> Unit,
+    ) {
+        val body = MultipartBody.Builder()
+            .setType(MultipartBody.FORM)
+            .addFormDataPart("username", username)
+            .addFormDataPart("challenge", challenge)
+            .addFormDataPart(
+                "file",
+                "face_login.flocic",
+                flocicBytes.toRequestBody(flocicType),
+            )
             .build()
 
         execute("/face/login", body, "authenticated", onResult)

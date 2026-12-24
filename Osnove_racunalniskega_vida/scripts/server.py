@@ -11,6 +11,7 @@ import tempfile
 import time
 import uvicorn
 import uuid
+from scripts.FlocicCompression import FlocicDecompression
 
 from scripts.face_id import enroll, verify_image
 from scripts.member2_predict_model import classifyImage
@@ -53,8 +54,8 @@ async def register_face(
     try:
         with tempfile.TemporaryDirectory(prefix="face_register_") as temp_dir:
             for index, upload in enumerate(files):
-                target = Path(temp_dir) / f"face_{index}.jpg"
-                target.write_bytes(await upload.read())
+                target = Path(temp_dir) / f"face_{index}.png"
+                await save_upload_as_image(upload, target)     
 
             enroll(temp_dir, model_path, safe_username)
     except (ValueError, SystemExit) as error:
@@ -107,9 +108,9 @@ async def login_face(
         raise HTTPException(status_code=404, detail="Uporabnik ni registriran.")
 
     try:
-        with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as temp_file:
             temp_path = Path(temp_file.name)
-            shutil.copyfileobj(file.file, temp_file)
+            await save_upload_as_image(file, temp_path)
 
         result = verify_image(temp_path, model_path)
     except ValueError as error:
@@ -243,6 +244,20 @@ def read_image_from_bytes(file_bytes):
     #return img
     return "result.jpg"
 
+async def save_upload_as_image(upload: UploadFile, target_path: Path):
+    raw_bytes = await upload.read()
+    if upload.filename and upload.filename.lower().endswith(".flocic"):
+        with tempfile.NamedTemporaryFile(suffix=".flocic", delete=False) as tmp_flocic:
+            flocic_path = Path(tmp_flocic.name)
+            tmp_flocic.write(raw_bytes)
+        try:
+            img = FlocicDecompression(str(flocic_path)).decompress_image()
+        finally:
+            flocic_path.unlink(missing_ok=True)
+        cv.imwrite(str(target_path), img)
+    else:
+        target_path.write_bytes(raw_bytes)
+    
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=3002)

@@ -120,7 +120,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            val cameraLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+                        val cameraLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
                 contract = ActivityResultContracts.TakePicture(),
             ) { captured ->
                 val photo = pendingPhotoFile
@@ -137,44 +137,69 @@ class MainActivity : ComponentActivity() {
                         captureFace("register")
                     } else {
                         authLoading = true
-                        authMessage = "Registriram obraz..."
-                        faceAuthClient.register(
-                            username.trim(),
-                            password,
-                            registerPhotos.toList()
-                        ) { result ->
-                            runOnUiThread {
-                                authLoading = false
-                                result.onSuccess {
-                                    authMessage = "Registracija je uspela. Sedaj se lahko prijavis."
-                                    registerPhotos.clear()
-                                    password = ""
-                                }.onFailure { error ->
-                                    authMessage = error.message ?: "Registracija ni uspela."
+                        authMessage = "Stiskam in registriram obraz..."
+                        val photosToCompress = registerPhotos.toList()
+                        Thread {
+                            try {
+                                val compressedPhotos = photosToCompress.map { compressPhotoToFlocic(it) }
+                                faceAuthClient.registerFlocic(
+                                    username.trim(),
+                                    password,
+                                    compressedPhotos,
+                                ) { result ->
+                                    runOnUiThread {
+                                        authLoading = false
+                                        result.onSuccess {
+                                            authMessage = "Registracija je uspela. Sedaj se lahko prijavis."
+                                            registerPhotos.clear()
+                                            password = ""
+                                        }.onFailure { error ->
+                                            authMessage = error.message ?: "Registracija ni uspela."
+                                        }
+                                    }
+                                }
+                            } catch (e: Exception) {
+                                runOnUiThread {
+                                    authLoading = false
+                                    authMessage = "Napaka pri kompresiji: ${e.message}"
                                 }
                             }
-                        }
+                        }.start()
                     }
                 } else if (pendingAction == "login") {
                     authLoading = true
-                    authMessage = "Preverjam obraz..."
-                    faceAuthClient.login(username.trim(), loginChallenge, photo) { result ->
-                        runOnUiThread {
-                            authLoading = false
-                            result.onSuccess { authenticatedUsername ->
-                                preferences.edit()
-                                    .putString("username", authenticatedUsername)
-                                    .apply()
-                                username = authenticatedUsername
-                                loggedIn = true
-                                password = ""
-                                loginChallenge = ""
-                                authMessage = ""
-                            }.onFailure { error ->
-                                authMessage = error.message ?: "Prijava ni uspela."
+                    authMessage = "Stiskam in preverjam obraz..."
+                    Thread {
+                        try {
+                            val compressedPhoto = compressPhotoToFlocic(photo)
+                            faceAuthClient.loginFlocic(
+                                username.trim(),
+                                loginChallenge,
+                                compressedPhoto,
+                            ) { result ->
+                                runOnUiThread {
+                                    authLoading = false
+                                    result.onSuccess { authenticatedUsername ->
+                                        preferences.edit()
+                                            .putString("username", authenticatedUsername)
+                                            .apply()
+                                        username = authenticatedUsername
+                                        loggedIn = true
+                                        password = ""
+                                        loginChallenge = ""
+                                        authMessage = ""
+                                    }.onFailure { error ->
+                                        authMessage = error.message ?: "Prijava ni uspela."
+                                    }
+                                }
+                            }
+                        } catch (e: Exception) {
+                            runOnUiThread {
+                                authLoading = false
+                                authMessage = "Napaka pri kompresiji: ${e.message}"
                             }
                         }
-                    }
+                    }.start()
                 }
             }
 
