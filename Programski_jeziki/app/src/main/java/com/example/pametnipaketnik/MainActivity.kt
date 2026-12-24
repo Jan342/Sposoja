@@ -80,6 +80,9 @@ import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import com.example.pametnipaketnik.flocic.FlocicCompression
 
 class MainActivity : ComponentActivity() {
 //test
@@ -421,6 +424,41 @@ class MainActivity : ComponentActivity() {
 
         }
     }
+
+    private fun compressPhotoToFlocic(photoFile: File, maxDimension: Int = 480): ByteArray {
+            val original = BitmapFactory.decodeFile(photoFile.absolutePath)
+                ?: error("Slike ni mogoce prebrati.")
+
+            val scale = minOf(
+                maxDimension.toFloat() / original.width,
+                maxDimension.toFloat() / original.height,
+                1f,
+            )
+            val width = (original.width * scale).toInt().coerceAtLeast(1)
+            val height = (original.height * scale).toInt().coerceAtLeast(1)
+            val scaled = if (scale < 1f) {
+                Bitmap.createScaledBitmap(original, width, height, true)
+            } else {
+                original
+            }
+
+            val argb = IntArray(width * height)
+            scaled.getPixels(argb, 0, width, 0, 0, width, height)
+
+            val gray = ByteArray(width * height)
+            for (i in argb.indices) {
+                val px = argb[i]
+                val r = (px shr 16) and 0xFF
+                val g = (px shr 8) and 0xFF
+                val b = px and 0xFF
+                gray[i] = ((0.299 * r + 0.587 * g + 0.114 * b).toInt() and 0xFF).toByte()
+            }
+
+            if (scaled !== original) scaled.recycle()
+            original.recycle()
+
+            return FlocicCompression.compress(gray, width, height)
+        }
 
     private fun createFacePhotoFile(): File {
         val directory = File(cacheDir, "face_photos").apply { mkdirs() }
