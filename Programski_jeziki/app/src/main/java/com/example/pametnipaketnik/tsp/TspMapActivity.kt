@@ -14,6 +14,9 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
+import android.graphics.Color
+import android.util.Log
+import org.osmdroid.views.overlay.Polyline
 
 class TspMapActivity : ComponentActivity(){
     private lateinit var zemljevid: MapView
@@ -53,6 +56,37 @@ class TspMapActivity : ComponentActivity(){
         zemljevid.addOnFirstLayoutListener { _, _, _, _, _ ->
             zemljevid.zoomToBoundingBox(BoundingBox.fromGeoPoints(tocke),false,100)
         }
+        narisiPot(tocke, imena.joinToString(" → "))
+    }
+
+    private fun narisiPot(kraji: List<GeoPoint>, vrstniRed: String) {
+        val tvPovzetek = findViewById<TextView>(R.id.tvPovzetek)
+        tvPovzetek.text = "$vrstniRed\nIščem pot po cestah ..."
+
+        Thread {
+            try {
+                val pot = OsrmClient.pridobiPot(kraji)
+                runOnUiThread {
+                    if (isDestroyed) return@runOnUiThread
+                    val crta = Polyline(zemljevid)
+                    crta.setPoints(pot.tocke)
+                    crta.outlinePaint.color = Color.BLUE
+                    crta.outlinePaint.strokeWidth = 10f
+                    zemljevid.overlays.add(0, crta)
+                    zemljevid.invalidate()
+
+                    val minute = (pot.sekunde / 60).toInt()
+                    val km = "%.1f".format(pot.metri / 1000)
+                    tvPovzetek.text =
+                        "$vrstniRed\nDolžina: $km km\nČas: ${minute / 60} h ${minute % 60} min"
+                }
+            } catch (e: Exception) {
+                Log.e("TSP", "Poti ni bilo mogoče pridobiti", e)
+                runOnUiThread {
+                    tvPovzetek.text = "$vrstniRed\nPoti ni bilo mogoče pridobiti: ${e.message}"
+                }
+            }
+        }.start()
     }
     override fun onResume() {
         super.onResume()
