@@ -1,17 +1,18 @@
 package com.example.pametnipaketnik.tsp
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.pametnipaketnik.R
-import android.widget.EditText
-import android.widget.RadioButton
 
 data class Kraj(
     val id: Int,
@@ -50,10 +51,20 @@ class TspActivity : ComponentActivity() {
             if (izbrani.size < 3) {
                 Toast.makeText(this, "Izberi vsaj 3 kraje.", Toast.LENGTH_SHORT).show()
             } else if (nastavitve != null) {
-                Toast.makeText(this, "${izbrani.size} krajev, $nastavitve", Toast.LENGTH_LONG).show()
+                odpriZemljevid(izbrani.shuffled())
             }
         }
     }
+
+    private fun odpriZemljevid(pot: List<Kraj>) {
+        startActivity(
+            Intent(this, TspMapActivity::class.java)
+                .putExtra(TspMapActivity.IMENA, pot.map { it.ime }.toTypedArray())
+                .putExtra(TspMapActivity.LAT, pot.map { it.lat }.toDoubleArray())
+                .putExtra(TspMapActivity.LON, pot.map { it.lon }.toDoubleArray())
+        )
+    }
+
     private fun preberiNastavitve(): GaNastavitve? {
         val etPopulacija = findViewById<EditText>(R.id.etPopulacija)
         val populacija = etPopulacija.text.toString().toIntOrNull()
