@@ -32,6 +32,9 @@
         <activity
             android:name=".tsp.TspActivity"
             android:exported="false" />
+        <activity
+            android:name=".tsp.TspMapActivity"
+            android:exported="false" />
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
