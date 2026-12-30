@@ -10,6 +10,8 @@ import androidx.activity.ComponentActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.pametnipaketnik.R
+import android.widget.EditText
+import android.widget.RadioButton
 
 data class Kraj(
     val id: Int,
@@ -43,9 +45,36 @@ class TspActivity : ComponentActivity() {
         seznam.adapter = KrajAdapter(kraji) { osvezi() }
 
         findViewById<Button>(R.id.btnZazeni).setOnClickListener {
-            val imena = kraji.filter { it.izbran }.joinToString { it.ime }
-            Toast.makeText(this, imena, Toast.LENGTH_SHORT).show()
+            val izbrani = kraji.filter { it.izbran }
+            val nastavitve = preberiNastavitve()
+            if (izbrani.size < 3) {
+                Toast.makeText(this, "Izberi vsaj 3 kraje.", Toast.LENGTH_SHORT).show()
+            } else if (nastavitve != null) {
+                Toast.makeText(this, "${izbrani.size} krajev, $nastavitve", Toast.LENGTH_LONG).show()
+            }
         }
+    }
+    private fun preberiNastavitve(): GaNastavitve? {
+        val etPopulacija = findViewById<EditText>(R.id.etPopulacija)
+        val populacija = etPopulacija.text.toString().toIntOrNull()
+        if (populacija == null || populacija < 2) {
+            etPopulacija.error = "Vnesi vsaj 2"
+            return null
+        }
+        val krizanje = preberiVerjetnost(R.id.etKrizanje) ?: return null
+        val mutacija = preberiVerjetnost(R.id.etMutacija) ?: return null
+        val cas = findViewById<RadioButton>(R.id.rbCas).isChecked
+        return GaNastavitve(populacija, krizanje, mutacija, cas)
+    }
+
+    private fun preberiVerjetnost(id: Int): Double? {
+        val polje = findViewById<EditText>(id)
+        val vrednost = polje.text.toString().replace(',', '.').toDoubleOrNull()
+        if (vrednost == null || vrednost !in 0.0..1.0) {
+            polje.error = "Vnesi število od 0 do 1"
+            return null
+        }
+        return vrednost
     }
 }
 
