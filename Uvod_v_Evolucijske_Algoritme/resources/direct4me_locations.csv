@@ -1,0 +1,127 @@
+id,city,address,post,lat,lon
+1,"Ajdovščina","Goriška cesta 24","5270",45.887373,13.903023
+2,"Benedikt","Čolnikov trg 9","2234",46.606986,15.891442
+3,"Bled","Ljubljanska cesta 10","4260",46.367376,14.111165
+4,"Bohinjska Bistrica","Trg svobode 2 C","4264",46.272266,13.952994
+5,"Borovnica","Molkov trg 12","1353",45.919486,14.365713
+6,"Bresternica","Obrobna ulica 1","2354",46.567122,15.578352
+7,"Brezovica pri Ljubljani","Podpeška cesta 20","1351",46.020445,14.415712
+8,"Brežice","Ulica stare pravde 34","8250",45.904864,15.593308
+9,"Celje","Krekov trg 9","3101",46.229457,15.267370
+10,"Črenšovci","Ulica Prekmurske čete 14","9232",46.569198,16.293586
+11,"Črna na Koroškem","Center 16","2393",46.468521,14.845041
+12,"Črnomelj","Kolodvorska cesta 30 A","8340",45.574781,15.190552
+13,"Dob","Krtina 144","1233",46.152471,14.651248
+14,"Dobova","Ulica bratov Gerjovičev 52","8257",45.895055,15.660079
+15,"Dravograd","Trg 4. julija 1","2370",46.589254,15.024129
+16,"Gorišnica","Gorišnica 79","2272",46.408554,16.012679
+17,"Gornja Radgona","Cesta na Stadion 1","9250",46.675151,15.994155
+18,"Gornji Grad","Podsmrečje 20","3342",46.293290,14.803909
+19,"Gornji Grad","Attemsov trg 8","3342",46.295937,14.804810
+20,"Grosuplje","Partizanska cesta 7","1290",45.956227,14.658030
+21,"Idrija","Vodnikova ulica 1","5280",46.001312,14.026136
+22,"Ivančna Gorica","Ploščad Osvobodilne fronte 4","1295",45.904282,14.812123
+23,"Ivanjkovci","Ivanjkovci 9 B","2259",46.462352,16.157242
+24,"Izola","Cankarjev drevored 1","6310",45.537023,13.660719
+25,"Jesenice","Cesta Cirila Tavčarja 8","4271",46.439569,14.043121
+26,"Jesenice na Dolenjskem","Jesenice 9","8261",45.859503,15.689581
+27,"Kamnica","Cesta v Rošpoh 18","2351",46.572496,15.611973
+28,"Kamnik","Ljubljanska cesta 14 A","1241",46.207187,14.597305
+29,"Kidričevo","Kopališka ulica 2","2325",46.403429,15.797028
+30,"Kobilje","Kobilje 30","9227",46.684473,16.392891
+31,"Kočevje","Ljubljanska cesta 23","1330",45.641840,14.856217
+32,"Komenda","Glavarjeva cesta 39","1218",46.202735,14.541602
+33,"Koper","Kolodvorska cesta 9","6104",45.541108,13.735907
+34,"Kranj","Dražgoška ulica 8","4101",46.248545,14.356560
+35,"Kranj","Škofjeloška cesta 17","4103",46.231016,14.346251
+36,"Kranj","Jezerska cesta 41","4104",46.247250,14.368962
+37,"Kranj","Ulica Lojzeta Hrovata 2","4105",46.237776,14.365574
+38,"Kranjska Gora","Borovška cesta 92","4280",46.484910,13.782499
+39,"Krško","Trg Matije Gubca 1","8271",45.957615,15.494711
+40,"Lenart v Slovenskih goricah","Partizanska cesta 3","2230",46.577346,15.830624
+41,"Lendava","Trg ljudske pravice 7","9220",46.561729,16.454957
+42,"Lesce","Alpska cesta 37 B","4248",46.361277,14.158055
+43,"Ljubljana","Poljanski nasip 30","1104",46.050638,14.515009
+44,"Ljubljana","Pražakova ulica 3","1106",46.056917,14.506565
+45,"Ljubljana","Zaloška cesta 57","1110",46.056337,14.534715
+46,"Ljubljana","Dunajska cesta 141","1113",46.080113,14.512318
+47,"Ljubljana","Riharjeva ulica 38","1115",46.038944,14.499354
+48,"Ljubljana","Vodnikova cesta 235","1117",46.078609,14.472459
+49,"Ljubljana","Resljeva cesta 14","1124",46.054363,14.511043
+50,"Ljubljana","Letališka cesta 12","1122",46.062028,14.557033
+51,"Ljubljana","Tacenska cesta 94","1133",46.113305,14.462251
+52,"Ljubljana","Hrvaška ulica 8","1122",46.066810,14.545142
+53,"Ljubljana","Ob železnici 22","1110",46.059530,14.536374
+54,"Ljubljana","Hranilniška ulica 1","1116",46.064248,14.506650
+55,"Ljubljana","Dunajska cesta 145","1113",46.080440,14.512509
+56,"Ljubljana","Litijska cesta 140","1119",46.044856,14.559580
+57,"Ljubljana","Tehnološki park 22a","1125",46.050519,14.459500
+58,"Ljubljana","Tržaška cesta 89","1111",46.041778,14.477397
+59,"Ljubljana","Cesta dveh cesarjev 73","1123",46.028983,14.477945
+60,"Ljubljana","Cesta dveh cesarjev 71","1123",46.029043,14.482384
+61,"Ljubljana - Črnuče","Dunajska cesta 361","1231",46.102439,14.529618
+62,"Ljubljana - Polje","Zadobrovška cesta 14","1260",46.056080,14.584337
+63,"Ljubljana - Šentvid","Prušnikova ulica 2","1210",46.090435,14.472540
+64,"Makole","Makole 37","2321",46.317393,15.666732
+65,"Malečnik","Malečnik 56","2229",46.555594,15.693488
+66,"Maribor","Dominkuševa ulica 4","2116",46.563450,15.656646
+67,"Maribor","Istrska ulica 49","2104",46.548506,15.674329
+68,"Maribor","Gosposvetska cesta 83","2101",46.562875,15.627189
+69,"Maribor","Gosposvetska cesta 84","2101",46.563038,15.629192
+70,"Maribor","Pohorska ulica 21a","2115",46.538386,15.604832
+71,"Maribor","Prvomajska ulica 35","2105",46.532400,15.669955
+72,"Maribor","Radvanjska cesta 63","2103",46.542556,15.631054
+73,"Maribor","Razlagova ulica 3","2116",46.562227,15.650667
+74,"Maribor","Šarhova ulica 53","2106",46.551051,15.621825
+75,"Maribor","Šarhova ulica 59 A","2106",46.551425,15.621213
+76,"Maribor","Tyrševa ulica 23","2101",46.563657,15.646213
+77,"Maribor","Ulica heroja Šlandra 15","2116",46.558750,15.654003
+78,"Mengeš","Trdinov trg 8 A","1234",46.162949,14.568608
+79,"Metlika","Naselje Borisa Kidriča 2","8330",45.644934,15.316766
+80,"Mirna","Cesta na Fužine 3","8233",45.952540,15.059982
+81,"Moravče","Vegova ulica 1","1251",46.135500,14.744729
+82,"Mozirje","Savinjska cesta 3","3330",46.338826,14.960222
+83,"Murska Sobota","Trg Zmage 6","9101",46.660739,16.163772
+84,"Murska Sobota","Ulica Štefana Kovača 43","9101",46.661321,16.145114
+85,"Muta","Glavni trg 31","2366",46.610004,15.163351
+86,"Naklo","Glavna cesta 24","4202",46.272892,14.315657
+87,"Nova Gorica","Kidričeva ulica 19","5101",45.955529,13.648120
+88,"Nova Gorica","Industrijska cesta 9","5102",45.954165,13.673390
+89,"Novo mesto","Ulica Slavka Gruma 7","8102",45.798856,15.155488
+90,"Novo mesto","Novi trg 7","8105",45.804961,15.166221
+91,"Ormož","Poštna ulica 2","2270",46.408014,16.148756
+92,"Petrovci","Gornji Petrovci 40 E","9203",46.803076,16.217699
+93,"Polzela","Malteška cesta 38","3313",46.280703,15.076359
+94,"Postojna","Ulica 1. maja 2 A","6230",45.774276,14.213826
+95,"Preddvor","Šiška 1","4205",46.302170,14.420516
+96,"Prevalje","Trg 32 A","2391",46.545449,14.914729
+97,"Ptuj","Mariborska Cesta 19","2251",46.416581,15.859879
+98,"Rače","Ljubljanska cesta 14","2327",46.453489,15.674729
+99,"Radenci","Panonska cesta 5","9252",46.642571,16.039322
+100,"Ravne na Koroškem","Trg svobode 19","2390",46.544613,14.966254
+101,"Ribnica","Kolodvorska ulica 2","1310",45.740390,14.727245
+102,"Selnica ob Dravi","Slovenski trg 4","2352",46.551496,15.493045
+103,"Sevnica","Trg svobode 9","8290",46.009731,15.302965
+104,"Sežana","Partizanska cesta 48 A","6210",45.707509,13.868570
+105,"Slovenj Gradec","Kidričeva ulica 3a","2380",46.512707,15.079534
+106,"Spodnji Duplek","Cesta k Dravi 5","2241",46.500246,15.749888
+107,"Šempeter pri Gorici","Vrtojbenska cesta 19 C","5290",45.928351,13.640620
+108,"Šenčur","Gasilska cesta 2 A","4208",46.242354,14.419061
+109,"Šentjernej","Prvomajska cesta 3","8310",45.843928,15.338885
+110,"Šentjur","Mestni trg 5a","3230",46.216676,15.394654
+111,"Škofja Loka","Kapucinski trg 14","4221",46.166840,14.305868
+112,"Šmarje pri Jelšah","Aškerčev trg 26","3240",46.228661,15.518382
+113,"Tolmin","Trg maršala Tita 10","5220",46.183095,13.733530
+114,"Trbovlje","Trg revolucije 27","1420",46.148174,15.041985
+115,"Trbovlje","Trg Franca Fakina 4","1422",46.160456,15.053734
+116,"Trebnje","Goliev trg 11","8210",45.907531,15.007254
+117,"Tržič","Predilniška cesta 10","4290",46.361588,14.307078
+118,"Velenje","Kidričeva cesta 2a","3320",46.360499,15.119273
+119,"Vrhnika","Poštna ulica 2","1360",45.963414,14.295605
+120,"Vrhnika","Tržaška cesta 32","1360",45.959710,14.292807
+121,"Zagorje ob Savi","Cesta zmage 28","1410",46.130582,14.996338
+122,"Zgornja Polskava","Mariborska ulica 26","2314",46.423583,15.606190
+123,"Žalec","Ulica heroja Staneta 1","3310",46.252736,15.159842
+124,"Železniki","Na Kresu 1","4228",46.225766,14.168784
+125,"Žiri","Trg svobode 1","4226",46.047790,14.109885
+126,"Žirovnica","Žirovnica 4","4274",46.404059,14.135836
