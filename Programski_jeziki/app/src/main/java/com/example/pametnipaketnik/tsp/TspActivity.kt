@@ -13,6 +13,10 @@ import androidx.activity.ComponentActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.pametnipaketnik.R
+import Utility.RandomUtils
+import algorithms.GA
+import problems.TSP
+import android.util.Log
 
 data class Kraj(
     val id: Int,
@@ -52,17 +56,59 @@ class TspActivity : ComponentActivity() {
             if (izbrani.size < 3) {
                 Toast.makeText(this, "Izberi vsaj 3 kraje.", Toast.LENGTH_SHORT).show()
             } else if (nastavitve != null) {
-                odpriZemljevid(izbrani.shuffled())
+                poisciPot(izbrani, nastavitve)
             }
         }
     }
+    private fun poisciPot(izbrani: List<Kraj>, nastavitve: GaNastavitve) {
+        val gumb = findViewById<Button>(R.id.btnZazeni)
+        gumb.isEnabled = false
+        gumb.text = "Iščem najboljšo pot ..."
 
-    private fun odpriZemljevid(pot: List<Kraj>) {
+        Thread {
+            var pot: List<Kraj>? = null
+            var napaka: String? = null
+            try {
+                val celotna = Direct4mePodatki.matrika(this, nastavitve.optimizirajCas)
+                val matrika = Array(izbrani.size) { i ->
+                    DoubleArray(izbrani.size) { j -> celotna[izbrani[i].id - 1][izbrani[j].id - 1] }
+                }
+
+                RandomUtils.setSeedFromTime()
+                val problem = TSP(matrika, 1000 * izbrani.size)
+                val ga = GA(nastavitve.populacija, nastavitve.krizanje, nastavitve.mutacija)
+                val najboljsa = ga.execute(problem)
+                Log.d("TSP", "cas=${nastavitve.optimizirajCas}, vrednost=${najboljsa.distance}")
+                val krog = najboljsa.path.map { izbrani[it.index] }
+
+                val zacetek = krog.indexOf(izbrani.first())
+                pot = krog.drop(zacetek) + krog.take(zacetek)
+            } catch (e: Exception) {
+                napaka = e.message ?: "Neznana napaka"
+            }
+
+            val koncnaPot = pot
+            val sporocilo = napaka
+            runOnUiThread {
+                if (isDestroyed) return@runOnUiThread
+                gumb.isEnabled = true
+                gumb.text = "Zaženi"
+                if (koncnaPot != null) {
+                    odpriZemljevid(koncnaPot, nastavitve.optimizirajCas)
+                } else {
+                    Toast.makeText(this, "Napaka: $sporocilo", Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
+    }
+    private fun odpriZemljevid(pot: List<Kraj>, cas: Boolean) {
         startActivity(
             Intent(this, TspMapActivity::class.java)
+                .putExtra(TspMapActivity.CAS, cas)
                 .putExtra(TspMapActivity.IMENA, pot.map { it.ime }.toTypedArray())
                 .putExtra(TspMapActivity.LAT, pot.map { it.lat }.toDoubleArray())
                 .putExtra(TspMapActivity.LON, pot.map { it.lon }.toDoubleArray())
+
         )
     }
 
