@@ -82,8 +82,13 @@ class TspMapActivity : ComponentActivity(){
 
                     val minute = (pot.sekunde / 60).toInt()
                     val km = "%.1f".format(pot.metri / 1000)
-                    tvPovzetek.text =
-                        "$vrstniRed\nDolžina: $km km\nČas: ${minute / 60} h ${minute % 60} min"
+                    val dolzina = "Skupna dolžina: $km km"
+                    val trajanje = "Skupni čas: ${minute / 60} h ${minute % 60} min"
+                    tvPovzetek.text = if (intent.getBooleanExtra(CAS, false)) {
+                        "$vrstniRed\n➤ $trajanje\n$dolzina"
+                    } else {
+                        "$vrstniRed\n➤ $dolzina\n$trajanje"
+                    }
                 }
             } catch (e: Exception) {
                 Log.e("TSP", "Poti ni bilo mogoče pridobiti", e)
