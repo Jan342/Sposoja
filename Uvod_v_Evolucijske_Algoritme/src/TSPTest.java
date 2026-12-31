@@ -20,7 +20,7 @@ public class TSPTest {
         System.currentTimeMillis();
 
         String[] paths = {"bays29.tsp", "eil101.tsp", "a280.tsp", "pr1002.tsp", "dca1389.tsp"};
-        TSP tspProblem = new TSP(paths[0], 1000 * 29);
+        TSP tspProblem = new TSP(paths[2], maxFes * 280);
         GA ga = new GA(populationSize,cross,mutation);
         TSP.Tour bestPath = ga.execute(tspProblem);
         System.out.println(bestPath.getDistance());

@@ -66,7 +66,7 @@ public class TSPVisualization extends JPanel {
 
         double scale = Math.min(scaleX, scaleY);
 
-        g2.setColor(Color.BLUE);
+        g2.setColor(Color.BLACK);
         g2.setStroke(new BasicStroke(2));
 
         for (int i = 0; i < cities.length; i++) {
