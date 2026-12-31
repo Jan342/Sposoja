@@ -43,8 +43,6 @@ class TspMapActivity : ComponentActivity(){
             return
         }
 
-        findViewById<TextView>(R.id.tvPovzetek).text = imena.joinToString(" → ")
-
         tocke.forEachIndexed { i, tocka ->
             val oznaka = Marker(zemljevid)
             oznaka.position = tocka
@@ -56,7 +54,13 @@ class TspMapActivity : ComponentActivity(){
         zemljevid.addOnFirstLayoutListener { _, _, _, _, _ ->
             zemljevid.zoomToBoundingBox(BoundingBox.fromGeoPoints(tocke),false,100)
         }
-        narisiPot(tocke, imena.joinToString(" → "))
+
+        val opis = if (imena.size <= 6) {
+            (imena.toList() + imena.first()).joinToString(" → ")
+        } else {
+            "${imena.size} krajev, začetek: ${imena.first()}"
+        }
+        narisiPot(tocke, opis)
     }
 
     private fun narisiPot(kraji: List<GeoPoint>, vrstniRed: String) {
