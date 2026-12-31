@@ -75,9 +75,11 @@ class TspActivity : ComponentActivity() {
                 }
 
                 RandomUtils.setSeedFromTime()
-                val problem = TSP(matrika, 1000 * izbrani.size)
-                val ga = GA(nastavitve.populacija, nastavitve.krizanje, nastavitve.mutacija)
-                val najboljsa = ga.execute(problem)
+                val ponovitve = if (izbrani.size <= 30) 10 else 3
+                val najboljsa = (1..ponovitve).map {
+                    val problem = TSP(matrika, 1000 * izbrani.size)
+                    GA(nastavitve.populacija, nastavitve.krizanje, nastavitve.mutacija).execute(problem)
+                }.minBy { it.distance }
                 Log.d("TSP", "cas=${nastavitve.optimizirajCas}, vrednost=${najboljsa.distance}")
                 val krog = najboljsa.path.map { izbrani[it.index] }
 
