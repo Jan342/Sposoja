@@ -23,13 +23,7 @@ data class Kraj(
 )
 
 class TspActivity : ComponentActivity() {
-    private val kraji = listOf(
-        Kraj(0, "Ljubljana", 46.0569, 14.5058),
-        Kraj(1, "Maribor", 46.5547, 15.6459),
-        Kraj(2, "Celje", 46.2397, 15.2677),
-        Kraj(3, "Koper", 45.5481, 13.7302),
-        Kraj(4, "Kranj", 46.2428, 14.3555),
-    )
+    private val kraji by lazy { Direct4mePodatki.kraji(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,6 +38,13 @@ class TspActivity : ComponentActivity() {
         val seznam = findViewById<RecyclerView>(R.id.rvKraji)
         seznam.layoutManager = LinearLayoutManager(this)
         seznam.adapter = KrajAdapter(kraji) { osvezi() }
+
+        findViewById<Button>(R.id.btnVsi).setOnClickListener {
+            val oznaci = kraji.any { !it.izbran }
+            kraji.forEach { it.izbran = oznaci }
+            seznam.adapter?.notifyDataSetChanged()
+            osvezi()
+        }
 
         findViewById<Button>(R.id.btnZazeni).setOnClickListener {
             val izbrani = kraji.filter { it.izbran }
@@ -68,8 +69,8 @@ class TspActivity : ComponentActivity() {
     private fun preberiNastavitve(): GaNastavitve? {
         val etPopulacija = findViewById<EditText>(R.id.etPopulacija)
         val populacija = etPopulacija.text.toString().toIntOrNull()
-        if (populacija == null || populacija < 2) {
-            etPopulacija.error = "Vnesi vsaj 2"
+        if (populacija == null || populacija < 10) {
+            etPopulacija.error = "Vnesi vsaj 10"
             return null
         }
         val krizanje = preberiVerjetnost(R.id.etKrizanje) ?: return null

@@ -11,7 +11,12 @@
         android:layout_height="wrap_content"
         android:padding="16dp"
         android:textSize="20sp" />
-
+    <Button
+        android:id="@+id/btnVsi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:text="Označi / odznači vse" />
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvKraji"
         android:layout_width="match_parent"
