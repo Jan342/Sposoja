@@ -33,7 +33,7 @@ public class GA {
             //TODO shrani najboljšega (best) ---> DONE
 
             if(best == null){
-                best = newTour;
+                best = newTour.clone();
             }
             else if(best.getDistance() > newTour.getDistance()){
                 best = newTour.clone();
@@ -43,6 +43,7 @@ public class GA {
         while (problem.getNumberOfEvaluations() < problem.getMaxEvaluations()) {
 
             //elitizem - poišči najboljšega in ga dodaj v offspring in obvezno uporabi clone()
+            offspring.add(best.clone());
             while (offspring.size() < popSize) {
                 TSP.Tour parent1 = tournamentSelection();
                 TSP.Tour parent2 = tournamentSelection();
