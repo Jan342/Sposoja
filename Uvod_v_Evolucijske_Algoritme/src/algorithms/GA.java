@@ -2,6 +2,9 @@ package algorithms;
 
 import Utility.RandomUtils;
 import problems.TSP;
+import visualization.TSPVisualization;
+
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
@@ -25,6 +28,7 @@ public class GA {
         population = new ArrayList<>();
         offspring = new ArrayList<>();
         TSP.Tour best = null;
+        TSPVisualization tspvis = new TSPVisualization();
 
         for (int i = 0; i < popSize; i++) {
             TSP.Tour newTour = problem.generateTour();
@@ -74,6 +78,10 @@ public class GA {
                 problem.evaluate(off);
                 if(best.getDistance() > off.getDistance()){
                     best = off.clone();
+                    TSP.Tour bestDraw = off.clone();
+                    SwingUtilities.invokeLater(() -> {
+                        tspvis.updateTour(bestDraw);
+                    });
                 }
             }
 
