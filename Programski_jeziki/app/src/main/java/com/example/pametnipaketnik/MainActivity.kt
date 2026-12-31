@@ -305,7 +305,19 @@ class MainActivity : ComponentActivity() {
                             ) {
                                 Text("Login")
                             }
-
+                            OutlinedButton(
+                                onClick = {
+                                    startActivity(
+                                        android.content.Intent(
+                                            this@MainActivity,
+                                            com.example.pametnipaketnik.tsp.TspActivity::class.java,
+                                        )
+                                    )
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text("TSP pot")
+                            }
                             if (authLoading) {
                                 CircularProgressIndicator()
                             }
