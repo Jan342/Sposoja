@@ -60,7 +60,8 @@ class TspMapActivity : ComponentActivity(){
         } else {
             "${imena.size} krajev, začetek: ${imena.first()}"
         }
-        narisiPot(tocke, opis)
+        val cilj = if (intent.getBooleanExtra(CAS, false)) "najkrajši čas" else "najkrajša razdalja"
+        narisiPot(tocke, "Iskano: $cilj\n$opis")
     }
 
     private fun narisiPot(kraji: List<GeoPoint>, vrstniRed: String) {
@@ -106,5 +107,6 @@ class TspMapActivity : ComponentActivity(){
         const val IMENA = "imena"
         const val LAT = "lat"
         const val LON = "lon"
+        const val CAS = "cas"
     }
 }
